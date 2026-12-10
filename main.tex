@@ -1,0 +1,63 @@
+\documentclass[10pt]{article}
+%----------------------------------------------------------------------------------------
+%    Packages - add / uncomment more as you need them
+%----------------------------------------------------------------------------------------
+\usepackage{hyperref} % to make references clickable - has to be first package loaded
+\hypersetup{
+  colorlinks   = true, %Colours links instead of ugly boxes
+  urlcolor     = blue, %Colour for external hyperlinks
+  linkcolor    = {blue!30!black}, %Colour of internal links
+  citecolor   = red %Colour of citations
+}
+\usepackage[a4paper,top=3cm,bottom=2cm,left=2.5cm,right=2.5cm,marginparwidth=1.75cm]{geometry}
+\usepackage{graphicx} % for /includegraphics command
+\usepackage{natbib} % for bibliography formatting
+\usepackage{amssymb} % for additional math symbols
+\input{math_commands.tex} % for math commands from https://github.com/goodfeli/dlbook_notation.
+% \usepackage{tabularx} % for advanced table features
+% \usepackage{units} % for scientific units formatting
+% \usepackage{textcomp} % For degrees symbol
+% \usepackage{gensymb} % For degrees symbol
+\usepackage{cleveref} % for \cref command to reference sections, figures, tables, etc.
+\crefname{section}{§}{§§} % to make cleveref reference sections with § symbol
+% \usepackage{wasysym} % for additional symbols
+% \usepackage{comment} % for multi-line comments
+\usepackage{booktabs} % for \toprule, \midrule, \bottomrule in tables
+\usepackage{xcolor} % for colored text (used in setup of hyperref links)
+% \usepackage{soul} % for highlighting text
+% \usepackage{caption} % for customizing captions
+% \usepackage{subcaption} % for sub-captions in figures and tables
+
+\begin{document}
+%----------------------------------------------------------------------------------------
+%    Title and Contents
+%----------------------------------------------------------------------------------------
+\input{sections/titlepage.tex}
+\tableofcontents % Automatically makes a Contents page based on your titles & subtitles
+\newpage
+
+%----------------------------------------------------------------------------------------
+%    Sections
+%----------------------------------------------------------------------------------------
+\input{sections/introduction.tex}
+\input{sections/IRB_RWA_derivation.tex} % review this -- currently just chatgpt dump
+\input{sections/validation_tests.tex}
+
+%----------------------------------------------------------------------------------------
+%    Appendices
+%----------------------------------------------------------------------------------------
+\newpage
+\appendix
+\input{appendices/mathematical_notation.tex}
+
+\newpage
+
+%----------------------------------------------------------------------------------------
+%    BIBLIOGRAPHY
+%----------------------------------------------------------------------------------------
+
+% Then at the end of the document, to insert bibliography:
+\bibliographystyle{unsrt} % numbers not abbreviations - for abb. use - plainnat2
+\bibliography{bibliography} % .bib file containing references
+
+\end{document}

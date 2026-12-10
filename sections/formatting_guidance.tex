@@ -1,0 +1,84 @@
+\section{Formatting instructions for using LaTeX with VSCode}\label{sec: formatting_guidance}
+
+This document provides some basic instructions on how to format your \LaTeX{} documents using VSCode. 
+It covers sectioning, adding figures, tables, and mathematical equations.
+This is a section.
+
+\subsection{Example subsection} \label{sec: example_subsection}
+
+This is a subsection.
+
+\subsubsection{Example subsubsection} \label{sec: example_subsubsection}
+
+This is a subsubsection.
+
+\paragraph{Example paragraph} \label{sec: example_paragraph}
+This is a paragraph. You can use paragraphs to create smaller sections within a subsubsection.
+
+\subsection{Figures} \label{sec: figures}
+
+You can add and reference figures like this: see \cref{fig: rels_common_RVs}.
+\begin{figure}
+\centering
+\includegraphics[width = 1\textwidth]{images/Univariate_distributions_relationships_one_pager.png}
+\caption{\label{fig: rels_common_RVs} This is an example figure showing the relationships among some of the most common probability distributions. Dashed lines indicates an approximate relationship.\cite{Leemis_american_stat}. Image credit: \emph{American Statistician}, Leemis and Mcqueston, 2008.}
+\end{figure}
+\newpage
+
+\subsection{Tables} \label{sec: tables}
+
+You can add and reference tables like this: see \cref{Tab: example_table}.
+
+\begin{table}
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllllll@{}}
+\toprule
+Index  & ID & PD & Mean & Reduced $\chi^2$ of fit & False positive & \multicolumn{2}{l}{Multi-column header} \\ 
+number &    &    & Number with error &            & rate (\%) & Result with error 1 & Result with error 2 \\ \midrule
+1 & J0252.3+3830 & 0.452 & $17.098\pm0.085$ & 0.784 & $16.51\pm0.63$ & $0.462\pm0.098$ & $0.494\pm0.105$ \\
+3 & J0402.7+2616 & 0.313 & $16.179\pm0.073$ & 7.517 & $17.60\pm1.31$ & $0.776\pm0.078$ & $0.830\pm0.083$ \\
+13 & J1309.0+0347 & 0.339 & $15.971\pm0.069$ & 0.191 & $2.41\pm0.03$ & $0.750\pm0.106$ & $0.802\pm0.113$ \\
+14 & J1338.9+6532 & 1.124 & $13.896\pm0.052$ & 3.900 & $21.85\pm15.45$ & $0.782\pm0.188$ & $0.836\pm0.201$ \\
+15 & J1454.0+1622 & 0.770 & $16.168\pm0.071$ & 1.446 & $2.51\pm0.02$ & $0.619\pm0.084$ & $0.663\pm0.090$ \\
+17 & J1617.8+5137 & 0.414 & $15.346\pm0.061$ & 0.634 & $2.25\pm0.02$ & $0.327\pm0.079$ & $0.349\pm0.085$ \\
+18 & J1625.9+4125 & 0.195 & $15.948\pm0.069$ & 1.039 & $6.5\pm0.14$ & $0.679\pm0.146$ & $0.726\pm0.157$ \\
+20 & J1659.4+2631 & 0.328 & $16.579\pm0.079$ & 0.260 & $49.89\pm4.57$ & $0.303\pm0.053$ & $0.324\pm0.056$ \\
+21 & J1705.5+0948 & 0.434 & $16.020\pm0.071$ & 0.574 & $18.85\pm0.42$ & $0.427\pm0.102$ & $0.457\pm0.109$ \\
+28 & J2251.9+4031 & 1.180 & $16.449\pm0.074$ & 1.695 & $0.66\pm0.03$ & $0.815\pm0.200$ & $0.872\pm0.215$
+\end{tabular}%
+}
+\caption{\label{Tab: example_table} This table shows an example of a table with multiple columns and a multi-column header.}
+\end{table}
+
+\subsection{Equations} \label{sec: equations}
+
+You can insert equations using the \texttt{equation} or \texttt{align} environments.
+
+\begin{equation} \label{Equ: pmf def}
+p_X(x_i) = P(X = x_i),\quad i = 1, 2,...,k, \\
+\end{equation}
+
+\begin{align}
+ \label{Equ: variance of bernoulli}
+    var(X) & = E[(X-E[X])^2] \notag\\
+           & = \sum_{X=x} (x-E[x])^2 \times p_X(x) \notag\\
+           & = (1 - p)^2\times p + (0 - p)^2 \times (1-p)\notag\\
+           & = p(1-2p+p^2) + p^2(1-p)\notag\\
+           & = p -p^2 \notag\\
+           & = p(1-p)
+\end{align}
+
+You can also add maths inline like this: e.g., $E[X] = \sum_{i=1}^{k} x_i p_X(x_i)$. 
+And you can reference equations like this: see \cref{Equ: pmf def} and \cref{Equ: variance of bernoulli}.
+
+\subsection{Citations within the text} \label{sec: citations}
+
+Citations within the text should be added to a bibliography.bib file using the \texttt{natbib} package like this \cite{Leemis_american_stat}.
+
+\subsection{Footnotes} \label{sec: footnotes}
+
+Indicate footnotes with a number\footnote{Sample of the first footnote} in the
+text. Place the footnotes at the bottom of the page on which they appear.
+\footnote{Sample of the second footnote}
+

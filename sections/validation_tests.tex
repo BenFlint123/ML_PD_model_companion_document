@@ -1,0 +1,56 @@
+\section{Validation metrics} \label{sec: validation metrics}
+
+Once you have built a credit risk model, to determine whether the model is 
+performing as required, a number of validation tests are used.
+
+These validation tests generally focus on the model's accuracy, discriminatory power, stability and representativeness. 
+
+\paragraph{\emph{Model accuracy}} is focused on determining the extent to which PD / LGD / EAD model predictions are consistent with realised outcomes. Common tests / metrics you will see for model accuracy include:
+\begin{itemize}
+    \item Observed vs predicted comparisons (or 'actuals' vs 'expecteds')
+    \item Error rates / error metics (Mean Squared Error (MSE), Root Mean Squared Error (RMSE), Absolute Percentage Error (APE), Mean Average Percentage Error (MAPE))
+    \item For PD:
+    \begin{itemize}
+        \item Confidence interval tests (e.g., Binomial test, Jeffreys test)
+    \end{itemize}
+    \item For LGD / EAD:
+    \begin{itemize}
+        \item correlation metrics Pearson r / $R^2$,
+        \item Central Limit Theorem (CLT) based confidence internval tests (e.g., t-test, z-test)
+    \end{itemize}
+\end{itemize}
+
+\paragraph{\emph{Discriminatory power}} tests are focused on the ability of the model to rank-order risk (i.e., can the model tell the difference between higher and lower risk accounts). Common tests / metrics you will see for discriminatory power are:
+\begin{itemize}
+    \item AUC / AUROC / Gini - a measure related to the incidence of false positives / false negatives for a binary outcome variable
+    \item KS - used for PDs to assess the difference in model outputs for defaulted accounts and non-defaulted accounts.
+    \item Somers'D / gAUC - a similar measure to AUC / Gini but for continuous variables. Relies on looking at concordant and discordant pairs.
+    \item Rank-ordering / monotonicity (e.g., Spearmans' Rank Correlation) - checks whether grades have uniformly increasing or decreasing values in reflection of their relative risk levels
+\end{itemize}
+
+\paragraph{\emph{Stability}} tests are focused on whether the model behaves consistently across time, segments and vintages / cohorts. Common tests / metrics you will see for stability are:
+\begin{itemize}
+    \item Population Stability Index (PSI) that checks whether the empircal distribution across a number of bins (e.g., credit grades, score bins) is changing over time. When applied to individual scorecard drivers, sometimes called Characteristic Stability Index (CSI).
+    \item Migration matrices are used to understand flows of accounts between different grades over different time periods. 
+    \item Sensitivity analysis - checks how sensitive model outputs are to perturbations of model inputs.
+\end{itemize}
+
+Most credit risk models contain two separate modules: one focused on risk differentiation (e.g,. a scorecard) and another focused on risk quantification (e.g., calibration). The discriminatory power metrics are typically more important for the differentiation focused module with stability and accuracy becoming more of a focus for the final calibrated model outputs.
+
+
+\subsection{Stability metrics}
+\subsubsection{Heterogeneity}
+Most models sort accounts into a number of risk grades, to ensure these risk grades are stable across time, it is important to make sure that they reflect distinct levels of risk within the underlying portfolio. Therefore, each risk grade should be tested against adjacent risk grades to ensure that the differences observed are more likely due to different levels of risk as opposed to sampling variance. For this, a number of different hypothesis tests can be used 
+
+For PD, the following hypothesis tests can be used:
+\begin{itemize}
+    \item \emph{Chi-squared test:} Takes a contingency table of defaults / non-defaults for adjacent grades and returns whether the difference in proportion of defaults is likely due to statistical variation of two samples from the same distribution or if it is likely due to the samples being drawn from two different distributions.
+    \item \emph{Z-test:} Can be used when comparing two default rates for adjacent grades. Mathematially, this is essentially the same test as Chi-squared so main factor is the shape of the input data (i.e., do you want to work with counts or ODRs, average PDs). NB: some teams use t-test on binary default flag data to test whether the mean is different between the actuals and expecteds. Average of default flag = average ODR so this is acceptable.
+    \item \emph{Fisher Exact test:} When sample sizes / number of defaults is too small for the CLT to hold, Fisher exact test can be used instead of z-test.
+\end{itemize}
+
+For LGD / EAD, the following hypothesis should be used instead:
+\begin{itemize}
+    \item \emph{t-test:} compares the means of two samples to determine whether they are likely to be from the same distribution. NB: when you have grades with different variances (e.g., because the grades are different sizes) then the Welch t-test should be used. 
+    \item \emph{Mann-Whitney U:} Non-parametric test that does not rely on normality assumptions of t-test and is less sensitive to outliers. 
+\end{itemize}

@@ -1,0 +1,115 @@
+\section{IRB RWA Overview}
+This note derives the Internal Ratings-Based (IRB) risk-weighted asset (RWA) formula from first principles. We begin with the Merton structural model for firm default, move to the Vasicek asymptotic single risk factor (ASRF) portfolio framework and Value-at-Risk (VaR) mapping, and then assemble the Basel capital function including maturity adjustments and asset-correlation calibrations. We also discuss expected loss (EL) and unexpected loss (UL) in terms of probability of default (PD), loss-given-default (LGD) and exposure at default (EAD), and incorporate insights from the Deutsche Bundesbank factor-model extension for dynamic PD and correlation estimation.
+
+\subsection{Structural foundation: Merton (1974)}
+Let the market value of firm $i$'s assets follow a geometric Brownian motion (GBM)
+\begin{equation}
+\frac{dA_i(t)}{A_i(t)} = \mu_i\,dt + \sigma_i\,dW_i(t),
+\end{equation}
+with solution
+\begin{equation}
+\ln A_i(T) = \ln A_i(0) + \big(\mu_i - \tfrac{1}{2}\sigma_i^2\big)T + \sigma_i\sqrt{T}\,X_i,\qquad X_i\sim\mathcal N(0,1).
+\end{equation}
+Default occurs at horizon $T$ if $A_i(T) < B_i$ \,(face value of debt), equivalently
+\begin{equation}
+X_i < c_i := \frac{\ln(B_i/A_i(0)) - \big(\mu_i - \tfrac{1}{2}\sigma_i^2\big)T}{\sigma_i\sqrt{T}}.
+\end{equation}
+Hence the (unconditional) one-year default probability is
+\begin{equation}
+\mathrm{PD}_i = \Phi(c_i),\qquad \Phi\ \text{standard normal CDF}.\label{eq:pd_merton}
+\end{equation}
+This structural trigger underlies IRB's mapping between PD and an asset-value threshold via the inverse normal function, $G(\cdot)=\Phi^{-1}(\cdot)$.
+
+\subsection{Portfolio model: Vasicek one-factor ASRF}
+To introduce cross-obligor dependence, assume an equi-correlated Gaussian structure for $\{X_i\}$:
+\begin{equation}
+X_i = \sqrt{R}\,Y + \sqrt{1-R}\,Z_i,\quad Y\sim\mathcal N(0,1),\ Z_i\stackrel{iid}{\sim}\mathcal N(0,1),\label{eq:one_factor}
+\end{equation}
+where $R\in(0,1)$ is the asset correlation. Conditioned on $Y=y$, the obligor's conditional default probability is
+\begin{equation}
+\mathrm{PD}_i(y) = \Phi\!\left(\frac{c_i - \sqrt{R}\,y}{\sqrt{1-R}}\right)=\Phi\!\left(\frac{G(\mathrm{PD}_i) - \sqrt{R}\,y}{\sqrt{1-R}}\right).\label{eq:condPD}
+\end{equation}
+For an asymptotically fine-grained portfolio (granularity condition), the law of large numbers yields that the portfolio loss share at horizon equals the conditional mean loss, implying that the limiting portfolio loss distribution is fully determined by $R$ and PD. In particular, the $\alpha$-percentile of portfolio loss (gross of recoveries) is given by the Vasicek mapping
+\begin{equation}
+L_\alpha = \Phi\!\left(\frac{\sqrt{1-R}\,G(\mathrm{PD}) + \sqrt{R}\,G(\alpha)}{\sqrt{1-R}}\right).
+\label{eq:vasicek_percentile}
+\end{equation}
+This forms the bridge to VaR and regulatory capital.
+
+\subsection{EL, UL, and VaR}
+Let $\mathrm{LGD}\in[0,1]$ be a downturn loss rate and EAD the currency exposure. Then
+\begin{align}
+\mathrm{EL} &= \mathrm{PD}\times \mathrm{LGD} \times \mathrm{EAD}, \label{eq:EL_def}\\
+\mathrm{VaR}_{\alpha} &= \mathrm{LGD} \times \mathrm{EAD} \times L_\alpha,\label{eq:VaR_def}\\
+\mathrm{UL}_{\alpha} &= \mathrm{VaR}_{\alpha} - \mathrm{EL}.\label{eq:UL_def}
+\end{align}
+Regulatory practice sets $\alpha=99.9\%$ over one year for credit risk.
+
+\subsection{Basel IRB capital function (ASRF)}
+Under the IRB ASRF implementation, the capital requirement per unit of EAD for corporate, bank, and sovereign exposures is
+\begin{equation}
+K(\mathrm{PD},\mathrm{LGD},R,M) = \Big\{\mathrm{LGD}\cdot \Phi\big(\tfrac{1}{\sqrt{1-R}}\,G(\mathrm{PD}) + \sqrt{\tfrac{R}{1-R}}\,G(0.999)\big)\ -\ \mathrm{PD}\cdot\mathrm{LGD}\Big\}\ \times\ \mathrm{MA}(\mathrm{PD},M),
+\label{eq:K_IRB}
+\end{equation}
+where $M$ is effective maturity (years) and $\mathrm{MA}$ the maturity adjustment
+\begin{equation}
+\mathrm{MA}(\mathrm{PD},M) = \big(1 - 1.5\,b(\mathrm{PD})\big)^{-1}\,\big(1 + (M-2.5)\,b(\mathrm{PD})\big),\qquad b(\mathrm{PD}) = \big(0.11852 - 0.05478\,\ln \mathrm{PD}\big)^2.
+\label{eq:MA}
+\end{equation}
+Equation~\eqref{eq:K_IRB} is precisely $\mathrm{UL}_{99.9\%}$ per unit EAD derived from \eqref{eq:vasicek_percentile} after subtracting EL, with a downturn LGD. The \emph{risk-weighted assets} are then
+\begin{equation}
+\mathrm{RWA} = 12.5\times K\times \mathrm{EAD},\label{eq:RWA}
+\end{equation}
+using the 8\% minimum capital ratio.
+
+\subsection{Asset correlation $R$}
+In IRB, $R$ is a supervisory function of PD (and, for corporates, of borrower size via annual sales). A stylised corporate function is
+\begin{equation}
+R_{corp}(\mathrm{PD};S)= \underbrace{0.12\,\frac{1-e^{-50\,\mathrm{PD}}}{1-e^{-50}} + 0.24\left(1 - \frac{1-e^{-50\,\mathrm{PD}}}{1-e^{-50}}\right)}_{\text{PD dependence}}\ -\ \underbrace{0.04\,\max\big\{0,1 - \tfrac{S-5}{45}\big\}}_{\text{size adj., }S\in[5,50]\ \text{(EUR mm)}}.
+\label{eq:Rcorp}
+\end{equation}
+For retail: mortgages $R=0.15$, qualifying revolving $R=0.04$, and other retail
+\begin{equation}
+R_{other\,ret}(\mathrm{PD})= 0.03\,\frac{1-e^{-35\,\mathrm{PD}}}{1-e^{-35}} + 0.16\left(1 - \frac{1-e^{-35\,\mathrm{PD}}}{1-e^{-35}}\right).
+\label{eq:Rret}
+\end{equation}
+These calibrations shape the tail via \eqref{eq:K_IRB}.
+
+\subsection{Granularity and finite-portfolio adjustment}
+The ASRF results assume asymptotic granularity. For finite portfolios, Vasicek provides a first-order correction by replacing $R$ with $R+(1-R)\,d$, where $d=\sum_i w_i^2$ is the Herfindahl index of exposures. For gross default losses at maturity,
+\begin{equation}
+\Pr\{L\le x\} \approx \Phi\!\left(\frac{\sqrt{1-R-(1-R)d}\,G(\mathrm{PD}) + \sqrt{R+(1-R)d}\,G(x)}{\sqrt{1-R-(1-R)d}}\right),\label{eq:gran}
+\end{equation}
+which tightens the tail when the portfolio is lumpy.
+
+\subsection{Bundesbank generalized factor model: dynamic PDs and correlations}
+Hamerle, Liebig, and R\"{o}sch (Deutsche Bundesbank) extend the Basel one-factor setting to a generalized factor model that explicitly links observable macro factors and latent random effects to \emph{both} conditional and unconditional PDs. In their panel specification, standardized asset returns satisfy
+\begin{equation}
+R_{it} = \beta_{1}'Z_{t-1} + \beta_{2}'Z_t + \gamma_{1}'X_{i,t-1} + \gamma_{2}'X_{i,t} + b\,F_t + U_{it},\label{eq:panel}
+\end{equation}
+leading, via threshold models, to random-effects probit/logit for default events. Two key implications for IRB practice:
+\begin{itemize}
+  \item Time-variation in \emph{unconditional} PDs can be modeled by macro factors (eg, industrial production, policy rates), reducing reliance on an unobserved single factor and potentially lowering estimated asset correlations when conditioning on relevant lags.
+  \item Within homogeneous rating buckets, incorporating lagged macro factors may render the random effect insignificant, implying conditional independence of defaults and simplifying the simulation of loss distributions.
+\end{itemize}
+This supports the IRB use of average PDs with a mapping to conditional PDs under stressed $Y=G(0.999)$, while cautioning that misspecification (ignoring time-varying PDs) can bias correlation estimates upward.
+
+\subsection{From PD, LGD, EAD to capital and RWA: summary}
+Given obligor-level inputs $(\mathrm{PD},\mathrm{LGD},\mathrm{EAD},M)$ and the relevant $R(\mathrm{PD})$ function:
+\begin{enumerate}
+  \item Compute $\mathrm{EL}=\mathrm{PD}\cdot\mathrm{LGD}\cdot\mathrm{EAD}$.
+  \item Map to the 99.9\% tail using \eqref{eq:K_IRB}: $K=\big(\mathrm{LGD}\,\Phi(\cdots) - \mathrm{PD}\,\mathrm{LGD}\big)\,\mathrm{MA}(\mathrm{PD},M)$.
+  \item Obtain $\mathrm{RWA}=12.5\,K\,\mathrm{EAD}$.
+\end{enumerate}
+Optionally apply \eqref{eq:gran} for finite-portfolio concentration.
+
+\subsection{References and source notes}
+\begin{itemize}
+  \item O.~A.~Vasicek (2002), \emph{The Distribution of Loan Portfolio Value}, Risk, Dec. Provides the limiting loss distribution, conditional PD mapping, and granularity correction.\footnote{Source text consulted.}\label{ref:vasicek}
+  \item Basel Committee on Banking Supervision (2005), \emph{An Explanatory Note on the Basel II IRB Risk Weight Functions}. Defines IRB capital function, maturity adjustment, and correlation calibrations.\footnote{Source text consulted.}\label{ref:bcbs}
+  \item Bank of England CCBS Handbook No.~34 (2015), Somnath Chatterjee, \emph{Modelling credit risk}. Provides pedagogical exposition of EL/UL, VaR, and the IRB mapping.\footnote{Source text consulted.}\label{ref:boe}
+  \item Hamerle, Liebig, R\"{o}sch (2003), \emph{Credit Risk Factor Modeling and the Basel II IRB Approach}. Extends to dynamic PDs and random-effects estimation.\footnote{Source text consulted.}\label{ref:bundesbank}
+\end{itemize}
+\vspace{1ex}
+\noindent\textbf{Notation}: $\Phi$ denotes the standard normal CDF, $G=\Phi^{-1}$ its inverse.
+

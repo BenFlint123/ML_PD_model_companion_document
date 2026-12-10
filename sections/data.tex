@@ -1,0 +1,31 @@
+\section{Typical credit risk data} \label{sec: introduction}
+
+Credit risk datasets typically consist of borrower information, loan details, and historical performance data. These datasets can be broadly categorized into three types: cross-sectional data, time-series data and panel data. Each type has its own characteristics and implications for modelling.
+
+\subsection{Cross-sectional data}
+
+Cross-sectional data captures information about multiple borrowers at a single point in time. Each row in the dataset represents a unique borrower, while columns contain various features such as demographic information, financial metrics, and loan attributes. Cross-sectional data is commonly used for credit scoring models, where the goal is to predict the likelihood of default based on borrower characteristics.
+An import aspect of cross-sectional data is that it is often assumed to be independent and identically distributed (i.i.d), which simplifies the modelling process. However, this assumption may not always hold true in practice, as borrowers may exhibit correlations based on shared characteristics or external factors.
+
+\begin{table}
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllllll@{}}
+\toprule
+ID  & ID & PD & Mean & Reduced $\chi^2$ of fit & False positive & \multicolumn{2}{l}{Multi-column header} \\ \midrule
+1   & J0252.3+3830 & 0.452 & $17.098\pm0.085$ & 0.784 & $16.51\pm0.63$ & $0.462\pm0.098$ & $0.494\pm0.105$ \\
+2   & J0402.7+2616 & 0.313 & $16.179\pm0.073$ & 7.517 & $17.60\pm1.31$ & $0.776\pm0.078$ & $0.830\pm0.083$ \\
+3   & J1309.0+0347 & 0.339 & $15.971\pm0.069$ & 0.191 & $2.41\pm0.03$ & $0.750\pm0.106$ & $0.802\pm0.113$ \\
+4   & J1338.9+6532 & 1.124 & $13.896\pm0.052$ & 3.900 & $21.85\pm15.45$ & $0.782\pm0.188$ & $0.836\pm0.201$ \\
+5   & J1454.0+1622 & 0.770 & $16.168\pm0.071$ & 1.446 & $2.51\pm0.02$ & $0.619\pm0.084$ & $0.663\pm0.090$ \\
+6   & J1617.8+5137 & 0.414 & $15.346\pm0.061$ & 0.634 & $2.25\pm0.02$ & $0.327\pm0.079$ & $0.349\pm0.085$ \\
+7   & J1625.9+4125 & 0.195 & $15.948\pm0.069$ & 1.039 & $6.5\pm0.14$ & $0.679\pm0.146$ & $0.726\pm0.157$ \\
+8   & J1659.4+2631 & 0.328 & $16.579\pm0.079$ & 0.260 & $49.89\pm4.57$ & $0.303\pm0.053$ & $0.324\pm0.056$ \\
+9   & J1705.5+0948 & 0.434 & $16.020\pm0.071$ & 0.574 & $18.85\pm0.42$ & $0.427\pm0.102$ & $0.457\pm0.109$ \\
+10  & J2251.9+4031 & 1.180 & $16.449\pm0.074$ & 1.695 & $0.66\pm0.03$ & $0.815\pm0.200$ & $0.872\pm0.215$
+\end{tabular}%
+}
+\caption{\label{Tab: example_cross_sectional_data} This table shows a cross-sectional dataset with borrower IDs and various features.}
+\end{table}
+
+
